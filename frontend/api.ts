@@ -36,10 +36,10 @@ export async function searchGifts(c: SearchCondition): Promise<Gift[]> {
   if (c.priceBand === "5000") { params.set("price_min", "5000"); params.set("price_max", "9999"); } // 5,000以上 10,000未満
 
   // ② fetch で API を呼ぶ（通信が終わるまで待つ＝await）
-  const res = await fetch(`${API}/api/search?${/* 【穴5】組み立てたクエリを文字列にする */}`);
+  const res = await fetch(`${API}/api/search?${params.toString()}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
   // ③ 返ってきた JSON を読む。{ total, results } の results が Gift の配列
-  const data = await /* 【穴6】レスポンスの本文を JSON として読む（これも待つ） */;
+ 　const data = await res.json();
   return data.results;
 }
